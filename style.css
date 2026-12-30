@@ -1,0 +1,31 @@
+*{box-sizing:border-box;font-family:Tahoma,Arial,sans-serif}
+html,body{margin:0;padding:0;overflow-x:hidden;overflow-y:auto;background:#f4f7f4;color:#123}
+body.dark{background:#101510;color:#eee}
+body.dark .box,body.dark #side,body.dark .topinfo div{background:#1c241c;color:#eee}
+header{position:sticky;top:0;z-index:999;background:#083d22;color:#fff;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px;padding-right:58px}
+.logo{font-weight:bold;font-size:20px}
+#search{flex:1;min-width:120px;padding:10px;border:0;border-radius:10px}
+.wallet{background:#ffffff22;padding:8px 10px;border-radius:10px;cursor:pointer}
+#avatar{width:40px;height:40px;border-radius:50%;cursor:pointer}
+button{background:#0b6b3a;color:#fff;border:0;border-radius:10px;padding:9px 14px;margin:4px;cursor:pointer;font-size:15px}
+#menuBtn{position:fixed;top:10px;right:10px;z-index:9999;background:#0b3d91;font-size:22px;padding:4px 12px}
+#side{position:fixed;top:0;right:-290px;width:270px;max-width:85vw;height:100dvh;overflow-y:auto;z-index:9998;background:#fff;transition:.3s;padding:16px}
+#side.open{right:0;box-shadow:-8px 0 30px #0006}
+#side a{display:block;padding:11px;color:inherit;text-decoration:none;border-bottom:1px solid #ddd}
+.ticker{background:#0b6b3a;color:#fff;text-align:center;padding:9px}
+.topinfo{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:10px}
+.topinfo div{background:#fff;border-radius:10px;padding:8px 12px}
+main{display:block;width:100%;max-width:900px;margin:auto;padding:10px;padding-bottom:170px}
+.box{background:#fff;border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 2px 10px #0001}
+.item{padding:12px;border-bottom:1px solid #ddd}
+input,textarea,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:10px}
+.tasbeeh{text-align:center}
+#countBtn{width:130px;height:130px;border-radius:50%;font-size:34px}
+#wheel{font-size:90px;text-align:center;transition:transform 2s}
+footer{text-align:center;padding:20px;padding-bottom:150px}
+#player{position:fixed;bottom:0;right:0;left:0;z-index:999;background:#083d22;color:#fff;padding:10px;text-align:center}
+#player select{width:auto;max-width:90%}
+#audio{width:100%;max-width:600px}
+#ahPopup{display:none;position:fixed;inset:0;background:#000c;z-index:10000;padding:16px;overflow-y:auto}
+#ahPopup .inner{background:#fff;color:#123;border-radius:16px;padding:14px;max-width:640px;margin:30px auto}
+#ahFrame{width:100%;aspect-ratio:16/9;border:0;border-radius:12px}

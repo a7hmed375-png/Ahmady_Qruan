@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alahmady Quran</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<button id="menuBtn">☰</button>
+<div class="logo">🕌 Alahmady Quran</div>
+<input id="search" placeholder="ابحث عن شيخ...">
+<div class="wallet" onclick="showWallet()">💰 <span id="points">0</span> ج</div>
+<div class="wallet" onclick="openLogin()">👤 <span id="userName">زائر</span></div>
+<img id="avatar" src="https://ui-avatars.com/api/?background=083d22&color=fff&name=A">
+<input type="file" id="avatarFile" accept="image/*" hidden>
+<button onclick="document.body.classList.toggle('dark')">🌙</button>
+</header>
+
+<div id="side">
+<button onclick="ahCloseSide()">✖ إغلاق</button>
+<h3>Alahmady Quran</h3>
+<a href="#sections" onclick="ahCloseSide()">🎧 القرآن الكريم</a>
+<a href="#lessonsBox" onclick="ahCloseSide()">📚 الدروس والخطب</a>
+<a href="#clipsBox" onclick="ahCloseSide()">🎬 المقاطع القصيرة</a>
+<a href="#storiesBox" onclick="ahCloseSide()">📖 قسم القصص</a>
+<a href="#hadefBox" onclick="ahCloseSide()">🌿 المحتوى الهادف</a>
+<a href="#walletBox" onclick="ahCloseSide()">💰 المحفظة والعجلة</a>
+<a href="#tafsirBox" onclick="ahCloseSide()">📖 التفسير</a>
+<a href="#azkarBox" onclick="ahCloseSide()">🤲 الأذكار</a>
+<a href="#tasbeehBox" onclick="ahCloseSide()">📿 السبحة</a>
+<h3>⚙️ الإعدادات</h3>
+<button onclick="setLang('ar')">العربية</button>
+<button onclick="setLang('en')">English</button>
+<button onclick="document.body.classList.toggle('dark')">الوضع الليلي 🌙</button>
+<h3>👤 الحساب</h3>
+<button onclick="openLogin()">تسجيل الدخول</button>
+<button onclick="logout()">تسجيل الخروج</button>
+</div>
+
+<div class="ticker"><span>﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾ • Alahmady Quran</span></div>
+<div class="topinfo"><div id="clock">🕐</div><div id="greg">📅</div><div id="hijri">🌙</div><div id="prayer">🕌 مواقيت الصلاة</div></div>
+
+<main>
+<div id="sections"></div>
+
+<div class="box" id="lessonsBox">
+<h2>📚 الدروس والخطب</h2>
+<div id="ahSheikhList"></div>
+<div id="ahSheikhContent"></div>
+</div>
+
+<div class="box" id="clipsBox">
+<h2>🎬 المقاطع القصيرة</h2>
+<div id="ahClips"></div>
+<div id="ahClipContent"></div>
+</div>
+
+<div class="box" id="storiesBox"><h2>📖 قسم القصص</h2><div id="ahStories"></div></div>
+
+<div class="box" id="hadefBox">
+<h2>🌿 المحتوى الهادف 🔒</h2>
+<div id="hadefLock">
+<p>المحتوى ده مقفول. افتحه بالكود أو اشحن المحفظة وادفع 50 ج.</p>
+<button onclick="chargeWallet()">💰 اشحن المحفظة من هنا</button>
+<button onclick="unlockHadefCode()">🔑 ادخل بالكود</button>
+<button onclick="unlockHadefWallet()">💳 افتح من المحفظة بـ 50 ج</button>
+</div>
+<div id="hadefContent" style="display:none">
+<h3>📚 دروس الشيخ محمد حسين يعقوب</h3>
+<div id="ahHadef"></div>
+<h3>🎤 تعليم الخطابة</h3>
+<div id="ahKhataba"></div>
+</div>
+</div>
+
+<div class="box" id="walletBox">
+<h2>💰 المحفظة</h2>
+<p>رصيدك: <b><span id="points2">0</span> ج</b></p>
+<button onclick="chargeWallet()">💰 اشحن المحفظة من هنا</button>
+<h3>🎡 عجلة الحظ</h3>
+<div id="wheel">🎡</div>
+<button onclick="spinWheel()">لف العجلة</button>
+<p id="spinResult"></p>
+</div>
+
+<div class="box" id="tafsirBox"><h2>📖 التفسير</h2><div id="tafsir"></div></div>
+<div class="box" id="azkarBox"><h2>🤲 الأذكار</h2><div id="azkar"></div></div>
+
+<div class="box tasbeeh" id="tasbeehBox">
+<h2>📿 السبحة</h2><h3 id="zekr">سبحان الله</h3>
+<button id="countBtn">0</button><br>
+<button onclick="nextZekr()">الذكر اللي بعده</button>
+<button onclick="resetCount()">تصفير</button>
+</div>
+
+<div class="box">
+<h2>💬 التعليقات</h2>
+<input id="cName" placeholder="اسمك">
+<textarea id="cText" placeholder="اكتب تعليقك..."></textarea>
+<button onclick="addComment()">إرسال</button>
+<div id="comments"></div>
+</div>
+</main>
+
+<footer>Alahmady Quran - Alahmady.com<br>Ahmed Samer</footer>
+
+<div id="player">
+<span id="now">اختر شيخ من فوق 🎧</span>
+<select id="surahs"></select>
+<audio id="audio" controls></audio>
+</div>
+
+<div id="ahPopup">
+<div class="inner">
+<button onclick="ahClosePopup()">✖ إغلاق</button>
+<h3 id="ahTitle"></h3>
+<iframe id="ahFrame" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+<p id="ahHint"></p>
+</div>
+</div>
+
+<script src="script.js" defer></script>
+</body>
+</html>
